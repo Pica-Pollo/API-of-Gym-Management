@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Gym Management API",
+    "description": "Colección completa para la API REST de gestión de gimnasio y reservas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "userId", "value": "1" },
+    { "key": "classId", "value": "1" },
+    { "key": "bookingId", "value": "1" },
+    { "key": "membershipId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register member",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Juan Member\",\n  \"email\": \"juan@example.com\",\n  \"password\": \"Member12345!\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/auth/register" }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [{
+            "listen": "test",
+            "script": { "exec": ["const json = pm.response.json();", "if (json.data && json.data.token) pm.collectionVariables.set('token', json.data.token);"] }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@gym.local\",\n  \"password\": \"Admin12345!\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/auth/login" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        { "name": "List users (admin)", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/api/users" } } },
+        { "name": "Get user", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/api/users/{{userId}}" } } },
+        { "name": "Update user", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Nombre actualizado\"\n}" }, "url": { "raw": "{{baseUrl}}/api/users/{{userId}}" } } },
+        { "name": "Delete user (admin)", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/api/users/{{userId}}" } } }
+      ]
+    },
+    {
+      "name": "Memberships",
+      "item": [
+        { "name": "List memberships", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/api/memberships" } } },
+        { "name": "Get membership", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/api/memberships/{{membershipId}}" } } },
+        { "name": "Create membership (admin)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"type\": \"premium\",\n  \"startDate\": \"2026-08-18\",\n  \"endDate\": \"2026-12-31\",\n  \"status\": \"active\",\n  \"userId\": {{userId}}\n}" }, "url": { "raw": "{{baseUrl}}/api/memberships" } } },
+        { "name": "Update membership (admin)", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"active\"\n}" }, "url": { "raw": "{{baseUrl}}/api/memberships/{{membershipId}}" } } },
+        { "name": "Delete membership (admin)", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/api/memberships/{{membershipId}}" } } }
+      ]
+    },
+    {
+      "name": "Classes",
+      "item": [
+        { "name": "List classes", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/classes" } } },
+        { "name": "Get class", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/classes/{{classId}}" } } },
+        { "name": "Create class (admin)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Yoga\",\n  \"description\": \"Clase para todos los niveles\",\n  \"instructor\": \"Ana Instructor\",\n  \"startAt\": \"2026-12-15T18:00:00.000Z\",\n  \"endAt\": \"2026-12-15T19:00:00.000Z\",\n  \"capacity\": 20\n}" }, "url": { "raw": "{{baseUrl}}/api/classes" } } },
+        { "name": "Update class (admin)", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"capacity\": 25\n}" }, "url": { "raw": "{{baseUrl}}/api/classes/{{classId}}" } } },
+        { "name": "Delete class (admin)", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/api/classes/{{classId}}" } } }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        { "name": "List my bookings / all bookings for admin", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/api/bookings" } } },
+        { "name": "Get booking", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/api/bookings/{{bookingId}}" } } },
+        { "name": "Create booking", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"classId\": {{classId}}\n}" }, "url": { "raw": "{{baseUrl}}/api/bookings" } } },
+        { "name": "Change booking status", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"cancelled\"\n}" }, "url": { "raw": "{{baseUrl}}/api/bookings/{{bookingId}}" } } },
+        { "name": "Delete booking", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": { "raw": "{{baseUrl}}/api/bookings/{{bookingId}}" } } }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        { "name": "Health check", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/health" } } }
+      ]
+    }
+  ]
+}
