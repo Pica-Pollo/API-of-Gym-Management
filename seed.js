@@ -1,5 +1,5 @@
 const bcrypt = require('bcrypt');
-const { User } = require('./models');
+const { User } = require('./src/models');
 
 const seedAdmin = async () => {
   const email = process.env.ADMIN_EMAIL || 'admin@gym.local';

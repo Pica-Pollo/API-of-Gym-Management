@@ -2,10 +2,10 @@ process.env.NODE_ENV = 'test';
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'test_secret_only';
 
 const request = require('supertest');
-const app = require('../app');
+const app = require('../../app');
 const sequelize = require('../config/database');
 const { User } = require('../models');
-const seedAdmin = require('../seed');
+const seedAdmin = require('../../seed');
 
 describe('Gym Management API', () => {
   beforeAll(async () => {
